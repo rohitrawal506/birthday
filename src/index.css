@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #4a1d2f;
+    background-color: #fff6f9;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(1.05, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.96, 1.07) rotate(-1deg);
+    opacity: 0.94;
+  }
+  75% {
+    transform: translateX(-50%) scale(1.03, 0.98) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate(-50%, 0) scale(0.7);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-42%, -18px) scale(1.15);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-58%, -38px) scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.animate-flame {
+  animation: flame-flicker 1.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-smoke {
+  animation: smoke-rise 1.4s ease-out forwards;
+}
+
+.animate-sway {
+  animation: gentle-sway 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-smoke,
+  .animate-sway {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday, My Beautiful Wifey",
+  "description": "An interactive, romantic multi-stage birthday surprise with candles, a special delivery parcel, a bloomable flower bouquet, tucked Polaroid memories, and a heartfelt birthday letter.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
